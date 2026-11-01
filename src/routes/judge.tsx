@@ -39,7 +39,7 @@ function Judge() {
       </div>
     );
 
-  const item = items[idx];
+  const item = items[idx]!;
   const res = checkAlignment(item.players, item.serving);
   const roleAt = (p: Position) => item.players.find((x) => x.position === p)!.role;
 

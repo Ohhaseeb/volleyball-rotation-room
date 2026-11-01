@@ -29,9 +29,9 @@ export function clientToCourt(svg: SVGSVGElement, cx: number, cy: number) {
 type Props = {
   players: Player[];
   serving: boolean;
-  onChange?: (players: Player[]) => void;
-  onTokenTap?: (pos: Position) => void;
-  onBackgroundTap?: (x: number, y: number) => void;
+  onChange?: ((players: Player[]) => void) | undefined;
+  onTokenTap?: ((pos: Position) => void) | undefined;
+  onBackgroundTap?: ((x: number, y: number) => unknown) | undefined;
   marked?: Position[];
   highlights?: Highlight[];
   svgRef?: RefObject<SVGSVGElement | null>;

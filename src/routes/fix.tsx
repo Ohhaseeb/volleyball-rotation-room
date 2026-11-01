@@ -23,14 +23,14 @@ export const Route = createFileRoute("/fix")({
 function Fix() {
   const items = useMemo(() => buildFixSet(), []);
   const [idx, setIdx] = useState(0);
-  const [players, setPlayers] = useState<Player[]>(items[0].players);
+  const [players, setPlayers] = useState<Player[]>(items[0]!.players);
   const [result, setResult] = useState<AlignmentResult | null>(null);
   const [hint, setHint] = useState<Violation | null>(null);
   const [attempts, setAttempts] = useState(0);
 
   const load = (i: number) => {
     setIdx(i);
-    if (i < items.length) setPlayers(items[i].players);
+    if (i < items.length) setPlayers(items[i]!.players);
     setResult(null); setHint(null); setAttempts(0);
   };
 
@@ -42,7 +42,7 @@ function Fix() {
       </div>
     );
 
-  const item = items[idx];
+  const item = items[idx]!;
   const solved = result?.legal ?? false;
   const shown = result && !result.legal ? toHighlights(result.violations) : hint ? toHighlights([hint]) : [];
 
