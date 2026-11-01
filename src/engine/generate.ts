@@ -18,7 +18,7 @@ export function mulberry32(seed: number) {
 
 type Rng = () => number;
 const uni = (r: Rng, a: number, b: number) => a + (b - a) * r();
-const pick = <T,>(r: Rng, arr: T[]) => arr[Math.floor(r() * arr.length)];
+const pick = <T,>(r: Rng, arr: T[]): T => arr[Math.floor(r() * arr.length)] as T;
 const MIN = TOKEN_RADIUS;
 const MAX = COURT_SIZE - TOKEN_RADIUS;
 const round2 = (n: number) => Math.round(n * 100) / 100;

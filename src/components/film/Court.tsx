@@ -122,13 +122,13 @@ export function Court({
       {highlights.map((h) => {
         const a = byPos.get(h.a), b = byPos.get(h.b);
         if (!a || !b) return null;
-        const dir = h.want === "left" ? [-1, 0] : h.want === "right" ? [1, 0] : [0, -1];
-        const sx = a.x + dir[0] * (TOKEN_RADIUS + 0.1), sy = a.y + dir[1] * (TOKEN_RADIUS + 0.1);
+        const [dx, dy] = h.want === "left" ? [-1, 0] : h.want === "right" ? [1, 0] : [0, -1];
+        const sx = a.x + dx * (TOKEN_RADIUS + 0.1), sy = a.y + dy * (TOKEN_RADIUS + 0.1);
         const mx = (a.x + b.x) / 2, my = (a.y + b.y) / 2;
         return (
           <g key={`${h.a}-${h.b}`} pointerEvents="none">
             <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={COLORS.overlap} strokeWidth={0.08} strokeDasharray="0.25 0.18" />
-            <line x1={sx} y1={sy} x2={sx + dir[0] * 1.1} y2={sy + dir[1] * 1.1} stroke={COLORS.overlap} strokeWidth={0.12} markerEnd="url(#arrowhead)" />
+            <line x1={sx} y1={sy} x2={sx + dx * 1.1} y2={sy + dy * 1.1} stroke={COLORS.overlap} strokeWidth={0.12} markerEnd="url(#arrowhead)" />
             <g transform={`translate(${mx} ${my})`}>
               <rect x={-0.85} y={-0.22} width={1.7} height={0.44} rx={0.22} fill={COLORS.overlap} />
               <text y={0.1} textAnchor="middle" fontSize={0.27} fill="#fff" fontWeight={700}>⚠ OVERLAP</text>

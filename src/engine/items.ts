@@ -10,7 +10,7 @@ export function buildJudgeSet(): Scenario[] {
       mode: "judge",
       rotation: i % 6,
       serving: (i + Math.floor(i / 6)) % 2 === 0,
-      legal: LEGAL_PATTERN[i % 4],
+      legal: LEGAL_PATTERN[i % 4] ?? true,
       difficulty: i < JUDGE_ITEM_COUNT / 2 ? "easy" : "hard",
       seed: JUDGE_SEED_BASE + i,
     }),
