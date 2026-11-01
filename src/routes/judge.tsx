@@ -90,7 +90,7 @@ function Judge() {
             )}
             {phase === "pick" && (
               <Feedback tone="info" title="Tap the two players who overlap">
-                <p>{picks.length === 0 ? "Pick the first one." : `Picked ${roleAt(picks[0])}. Now pick the second.`}</p>
+                <p>{picks.length === 0 ? "Pick the first one." : `Picked ${roleAt(picks[0]!)}. Now pick the second.`}</p>
               </Feedback>
             )}
             {phase === "done" && (
