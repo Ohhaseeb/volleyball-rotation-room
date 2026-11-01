@@ -8,3 +8,7 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Rule engine lives in `src/engine/` as pure TS (no React); every grade/feedback must come from `checkAlignment` so tests cover UI behavior.
+- All tunable numbers (court size, thresholds, colors) live in `src/engine/config.ts`; never hardcode them in components.
+- Routing uses TanStack Router file routes (react-router HashRouter is not supported on this stack).
