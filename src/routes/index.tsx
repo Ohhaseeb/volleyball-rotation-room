@@ -15,6 +15,7 @@ export const Route = createFileRoute("/")({
 });
 
 const MODES = [
+  { to: "/learn", title: "Learn", icon: GraduationCap, body: "New to this? Start here: six spots, seven checks." },
   { to: "/judge", title: "Judge", icon: Gavel, body: "Look at a lineup. Is it legal or an overlap?" },
   { to: "/fix", title: "Fix", icon: Wrench, body: "Something's wrong. Move players to make it legal." },
   { to: "/build", title: "Build", icon: Hammer, body: "Place all six players in serve receive." },
@@ -39,7 +40,7 @@ function Home() {
               <p className="text-sm text-muted-foreground">{m.body}</p>
             </Link>
           ))}
-          {[{ t: "Learn", i: GraduationCap }, { t: "Film Room", i: Film }].map((c) => (
+          {[{ t: "Film Room", i: Film }].map((c) => (
             <div key={c.t} aria-disabled className="rounded-xl border border-dashed border-border p-4 opacity-60">
               <c.i className="size-6 text-muted-foreground" />
               <h2 className="mt-2 font-display text-2xl font-bold uppercase">{c.t}</h2>

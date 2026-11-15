@@ -13,6 +13,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildRouteImport } from './routes/build'
 import { Route as FixRouteImport } from './routes/fix'
 import { Route as JudgeRouteImport } from './routes/judge'
+import { Route as LearnRouteImport } from './routes/learn'
 import { Route as SandboxRouteImport } from './routes/sandbox'
 
 const IndexRoute = IndexRouteImport.update({
@@ -35,6 +36,11 @@ const JudgeRoute = JudgeRouteImport.update({
   path: '/judge',
   getParentRoute: () => rootRouteImport,
 } as any)
+const LearnRoute = LearnRouteImport.update({
+  id: '/learn',
+  path: '/learn',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandboxRoute = SandboxRouteImport.update({
   id: '/sandbox',
   path: '/sandbox',
@@ -46,6 +52,7 @@ export interface FileRoutesByFullPath {
   '/build': typeof BuildRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
+  '/learn': typeof LearnRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRoutesByTo {
@@ -53,6 +60,7 @@ export interface FileRoutesByTo {
   '/build': typeof BuildRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
+  '/learn': typeof LearnRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRoutesById {
@@ -61,14 +69,15 @@ export interface FileRoutesById {
   '/build': typeof BuildRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
+  '/learn': typeof LearnRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/build' | '/fix' | '/judge' | '/sandbox'
+  fullPaths: '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/build' | '/fix' | '/judge' | '/sandbox'
-  id: '__root__' | '/' | '/build' | '/fix' | '/judge' | '/sandbox'
+  to: '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
+  id: '__root__' | '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -76,6 +85,7 @@ export interface RootRouteChildren {
   BuildRoute: typeof BuildRoute
   FixRoute: typeof FixRoute
   JudgeRoute: typeof JudgeRoute
+  LearnRoute: typeof LearnRoute
   SandboxRoute: typeof SandboxRoute
 }
 
@@ -109,6 +119,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof JudgeRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/learn': {
+      id: '/learn'
+      path: '/learn'
+      fullPath: '/learn'
+      preLoaderRoute: typeof LearnRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandbox': {
       id: '/sandbox'
       path: '/sandbox'
@@ -124,6 +141,7 @@ const rootRouteChildren: RootRouteChildren = {
   BuildRoute: BuildRoute,
   FixRoute: FixRoute,
   JudgeRoute: JudgeRoute,
+  LearnRoute: LearnRoute,
   SandboxRoute: SandboxRoute,
 }
 export const routeTree = rootRouteImport
