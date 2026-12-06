@@ -5,3 +5,4 @@ export * from "./items";
 export * as config from "./config";
 export * from "./film";
 export * from "./plays";
+export * from "./check";

@@ -45,6 +45,15 @@ export const FILM_NET_BALL_Y = -0.9; // where the ball crosses the net, just abo
 export const FILM_SLOW_SPEED = 0.5;
 export const FILM_SERVE_SNAP = 0.03; // within this much of contact counts as "frozen at the serve"
 
+// Skills check (pre/post test)
+export const CHECK_SEED_A = 9000;
+export const CHECK_SEED_B = 9500;
+export const CHECK_MASTERY_TOTAL = 10; // out of 12
+export const CHECK_MASTERY_CONCEPT = 3; // out of 4 timing & rules questions
+export const CHECK_PLAYER_CODE_MAX = 12;
+/** Paste the evaluation survey's link here (e.g. a Google Form). Empty hides the button. */
+export const RESULTS_FORM_URL = "";
+
 // Plays (animated set plays)
 export const PLAY_BALL_ARC_SCALE = 0.7; // ball grows by up to this fraction at the top of its arc
 export const PLAY_ROUTE_WIDTH = 0.09;

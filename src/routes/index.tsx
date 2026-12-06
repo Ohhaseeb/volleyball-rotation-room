@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Gavel, Wrench, Hammer, FlaskConical, GraduationCap, Film, Waypoints } from "lucide-react";
+import { Gavel, Wrench, Hammer, FlaskConical, GraduationCap, Film, Waypoints, ClipboardCheck } from "lucide-react";
 import { AppHeader, RuleCardButton } from "@/components/film/parts";
 
 export const Route = createFileRoute("/")({
@@ -22,6 +22,7 @@ const MODES = [
   { to: "/sandbox", title: "Sandbox", icon: FlaskConical, body: "Drag anyone anywhere and watch the rule check live." },
   { to: "/film", title: "Film Room", icon: Film, body: "Watch the replay. It freezes at the serve. You make the call." },
   { to: "/plays", title: "Plays", icon: Waypoints, body: "See how the X play is run, from the pass to the kill." },
+  { to: "/check", title: "Skills Check", icon: ClipboardCheck, body: "12 questions before and after practice. Copy your results for your coach." },
 ] as const;
 
 function Home() {

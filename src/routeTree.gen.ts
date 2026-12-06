@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildRouteImport } from './routes/build'
+import { Route as CheckRouteImport } from './routes/check'
 import { Route as FilmRouteImport } from './routes/film'
 import { Route as FixRouteImport } from './routes/fix'
 import { Route as JudgeRouteImport } from './routes/judge'
@@ -26,6 +27,11 @@ const IndexRoute = IndexRouteImport.update({
 const BuildRoute = BuildRouteImport.update({
   id: '/build',
   path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CheckRoute = CheckRouteImport.update({
+  id: '/check',
+  path: '/check',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FilmRoute = FilmRouteImport.update({
@@ -62,6 +68,7 @@ const SandboxRoute = SandboxRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/check': typeof CheckRoute
   '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
@@ -72,6 +79,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/check': typeof CheckRoute
   '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
@@ -83,6 +91,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/check': typeof CheckRoute
   '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
@@ -95,6 +104,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/build'
+    | '/check'
     | '/film'
     | '/fix'
     | '/judge'
@@ -105,6 +115,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/build'
+    | '/check'
     | '/film'
     | '/fix'
     | '/judge'
@@ -115,6 +126,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/build'
+    | '/check'
     | '/film'
     | '/fix'
     | '/judge'
@@ -126,6 +138,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BuildRoute: typeof BuildRoute
+  CheckRoute: typeof CheckRoute
   FilmRoute: typeof FilmRoute
   FixRoute: typeof FixRoute
   JudgeRoute: typeof JudgeRoute
@@ -148,6 +161,13 @@ declare module '@tanstack/react-router' {
       path: '/build'
       fullPath: '/build'
       preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/check': {
+      id: '/check'
+      path: '/check'
+      fullPath: '/check'
+      preLoaderRoute: typeof CheckRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/film': {
@@ -198,6 +218,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BuildRoute: BuildRoute,
+  CheckRoute: CheckRoute,
   FilmRoute: FilmRoute,
   FixRoute: FixRoute,
   JudgeRoute: JudgeRoute,

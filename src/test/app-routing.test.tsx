@@ -26,4 +26,10 @@ describe("App routing", () => {
 
     expect(router.matchRoutes("/plays").at(-1)?.routeId).toBe("/plays");
   });
+
+  it("matches the Skills Check page at /check", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+
+    expect(router.matchRoutes("/check").at(-1)?.routeId).toBe("/check");
+  });
 });
