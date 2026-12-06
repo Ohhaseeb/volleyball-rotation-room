@@ -1,4 +1,4 @@
-import { useRef, useState, type RefObject } from "react";
+import { useRef, useState, type ReactNode, type RefObject } from "react";
 import { COLORS, COURT_SIZE, ATTACK_LINE_Y, SERVE_ZONE_DEPTH, TOKEN_RADIUS, HIT_RADIUS } from "@/engine/config";
 import { POSITION_CODE } from "@/engine/rules";
 import type { Player, Position } from "@/engine/types";
@@ -36,10 +36,12 @@ type Props = {
   highlights?: Highlight[];
   svgRef?: RefObject<SVGSVGElement | null>;
   label?: string;
+  /** Extra SVG drawn on top of the players (court coordinates), e.g. the ball in Film Room. */
+  overlay?: ReactNode;
 };
 
 export function Court({
-  players, serving, onChange, onTokenTap, onBackgroundTap, marked = [], highlights = [], svgRef, label,
+  players, serving, onChange, onTokenTap, onBackgroundTap, marked = [], highlights = [], svgRef, label, overlay,
 }: Props) {
   const localRef = useRef<SVGSVGElement | null>(null);
   const ref = svgRef ?? localRef;
@@ -160,6 +162,7 @@ export function Court({
           </g>
         );
       })}
+      {overlay && <g pointerEvents="none">{overlay}</g>}
     </svg>
   );
 }

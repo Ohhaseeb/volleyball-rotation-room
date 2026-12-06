@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Gavel, Wrench, Hammer, FlaskConical, GraduationCap, Film } from "lucide-react";
+import { Gavel, Wrench, Hammer, FlaskConical, GraduationCap, Film, Waypoints } from "lucide-react";
 import { AppHeader, RuleCardButton } from "@/components/film/parts";
 
 export const Route = createFileRoute("/")({
@@ -20,6 +20,8 @@ const MODES = [
   { to: "/fix", title: "Fix", icon: Wrench, body: "Something's wrong. Move players to make it legal." },
   { to: "/build", title: "Build", icon: Hammer, body: "Place all six players in serve receive." },
   { to: "/sandbox", title: "Sandbox", icon: FlaskConical, body: "Drag anyone anywhere and watch the rule check live." },
+  { to: "/film", title: "Film Room", icon: Film, body: "Watch the replay. It freezes at the serve. You make the call." },
+  { to: "/plays", title: "Plays", icon: Waypoints, body: "See how the X play is run, from the pass to the kill." },
 ] as const;
 
 function Home() {
@@ -39,13 +41,6 @@ function Home() {
               <h2 className="mt-2 font-display text-2xl font-bold uppercase">{m.title}</h2>
               <p className="text-sm text-muted-foreground">{m.body}</p>
             </Link>
-          ))}
-          {[{ t: "Film Room", i: Film }].map((c) => (
-            <div key={c.t} aria-disabled className="rounded-xl border border-dashed border-border p-4 opacity-60">
-              <c.i className="size-6 text-muted-foreground" />
-              <h2 className="mt-2 font-display text-2xl font-bold uppercase">{c.t}</h2>
-              <p className="text-sm text-muted-foreground">Coming soon</p>
-            </div>
           ))}
         </div>
       </main>

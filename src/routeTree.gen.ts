@@ -11,9 +11,11 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as BuildRouteImport } from './routes/build'
+import { Route as FilmRouteImport } from './routes/film'
 import { Route as FixRouteImport } from './routes/fix'
 import { Route as JudgeRouteImport } from './routes/judge'
 import { Route as LearnRouteImport } from './routes/learn'
+import { Route as PlaysRouteImport } from './routes/plays'
 import { Route as SandboxRouteImport } from './routes/sandbox'
 
 const IndexRoute = IndexRouteImport.update({
@@ -24,6 +26,11 @@ const IndexRoute = IndexRouteImport.update({
 const BuildRoute = BuildRouteImport.update({
   id: '/build',
   path: '/build',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const FilmRoute = FilmRouteImport.update({
+  id: '/film',
+  path: '/film',
   getParentRoute: () => rootRouteImport,
 } as any)
 const FixRoute = FixRouteImport.update({
@@ -41,6 +48,11 @@ const LearnRoute = LearnRouteImport.update({
   path: '/learn',
   getParentRoute: () => rootRouteImport,
 } as any)
+const PlaysRoute = PlaysRouteImport.update({
+  id: '/plays',
+  path: '/plays',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SandboxRoute = SandboxRouteImport.update({
   id: '/sandbox',
   path: '/sandbox',
@@ -50,42 +62,75 @@ const SandboxRoute = SandboxRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
   '/learn': typeof LearnRoute
+  '/plays': typeof PlaysRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
   '/learn': typeof LearnRoute
+  '/plays': typeof PlaysRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/build': typeof BuildRoute
+  '/film': typeof FilmRoute
   '/fix': typeof FixRoute
   '/judge': typeof JudgeRoute
   '/learn': typeof LearnRoute
+  '/plays': typeof PlaysRoute
   '/sandbox': typeof SandboxRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
+  fullPaths:
+    | '/'
+    | '/build'
+    | '/film'
+    | '/fix'
+    | '/judge'
+    | '/learn'
+    | '/plays'
+    | '/sandbox'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
-  id: '__root__' | '/' | '/build' | '/fix' | '/judge' | '/learn' | '/sandbox'
+  to:
+    | '/'
+    | '/build'
+    | '/film'
+    | '/fix'
+    | '/judge'
+    | '/learn'
+    | '/plays'
+    | '/sandbox'
+  id:
+    | '__root__'
+    | '/'
+    | '/build'
+    | '/film'
+    | '/fix'
+    | '/judge'
+    | '/learn'
+    | '/plays'
+    | '/sandbox'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   BuildRoute: typeof BuildRoute
+  FilmRoute: typeof FilmRoute
   FixRoute: typeof FixRoute
   JudgeRoute: typeof JudgeRoute
   LearnRoute: typeof LearnRoute
+  PlaysRoute: typeof PlaysRoute
   SandboxRoute: typeof SandboxRoute
 }
 
@@ -103,6 +148,13 @@ declare module '@tanstack/react-router' {
       path: '/build'
       fullPath: '/build'
       preLoaderRoute: typeof BuildRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/film': {
+      id: '/film'
+      path: '/film'
+      fullPath: '/film'
+      preLoaderRoute: typeof FilmRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/fix': {
@@ -126,6 +178,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof LearnRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/plays': {
+      id: '/plays'
+      path: '/plays'
+      fullPath: '/plays'
+      preLoaderRoute: typeof PlaysRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/sandbox': {
       id: '/sandbox'
       path: '/sandbox'
@@ -139,9 +198,11 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   BuildRoute: BuildRoute,
+  FilmRoute: FilmRoute,
   FixRoute: FixRoute,
   JudgeRoute: JudgeRoute,
   LearnRoute: LearnRoute,
+  PlaysRoute: PlaysRoute,
   SandboxRoute: SandboxRoute,
 }
 export const routeTree = rootRouteImport

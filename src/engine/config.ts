@@ -35,6 +35,20 @@ export const FIX_SEED_BASE = 5000;
 // Close-call display threshold (Judge feedback)
 export const CLOSE_CALL_MAX = 0.6;
 
+// Film Room replays (times in seconds)
+export const FILM_HUDDLE_CENTER = { x: 4.5, y: 5 } as const; // where every clip starts
+export const FILM_HUDDLE_RADIUS = 0.9;
+export const FILM_BALL_FLIGHT = 0.8; // contact to net (serving) or to the passer (receiving)
+export const FILM_BALL_RADIUS = 0.2;
+export const FILM_BALL_TARGET_RECEIVE = { x: 3.2, y: 6.4 } as const;
+export const FILM_NET_BALL_Y = -0.9; // where the ball crosses the net, just above the court
+export const FILM_SLOW_SPEED = 0.5;
+export const FILM_SERVE_SNAP = 0.03; // within this much of contact counts as "frozen at the serve"
+
+// Plays (animated set plays)
+export const PLAY_BALL_ARC_SCALE = 0.7; // ball grows by up to this fraction at the top of its arc
+export const PLAY_ROUTE_WIDTH = 0.09;
+
 export const COLORS = {
   court: "#F3E3C3",
   courtLine: "#FFFFFF",
@@ -49,4 +63,8 @@ export const COLORS = {
   ok: "#15803D",
   selected: "#F59E0B",
   pairLine: "#6B7280",
+  ball: "#FACC15",
+  routePrimary: "#EA580C", // the hitter who gets the set
+  routeSecondary: "#0891B2", // the decoy
+  routeSetter: "#1D4ED8",
 } as const;
