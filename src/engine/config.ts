@@ -52,7 +52,8 @@ export const CHECK_MASTERY_TOTAL = 10; // out of 12
 export const CHECK_MASTERY_CONCEPT = 3; // out of 4 timing & rules questions
 export const CHECK_PLAYER_CODE_MAX = 12;
 /** Paste the evaluation survey's link here (e.g. a Google Form). Empty hides the button. */
-export const RESULTS_FORM_URL = "";
+export const RESULTS_FORM_URL =
+  "https://docs.google.com/forms/d/e/1FAIpQLSetsD4PaS2InQGUClBWujqsGO_pnoFsRppE1lp-AIVYjeuOrg/viewform";
 
 // Plays (animated set plays)
 export const PLAY_BALL_ARC_SCALE = 0.7; // ball grows by up to this fraction at the top of its arc
